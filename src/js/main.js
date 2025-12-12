@@ -16,18 +16,17 @@ Chart.defaults.plugins.tooltip.external = coreui.ChartJS.customTooltips
 Chart.defaults.defaultFontColor = coreui.Utils.getStyle('--cui-body-color')
 
 document.documentElement.addEventListener('ColorSchemeChange', () => {
-  cardChart1.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-primary')
-  cardChart2.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-info')
-  mainChart.options.scales.x.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent')
-  mainChart.options.scales.x.ticks.color = coreui.Utils.getStyle('--cui-body-color')
-  mainChart.options.scales.y.border.color = coreui.Utils.getStyle('--cui-border-color-translucent')
-  mainChart.options.scales.y.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent')
-  mainChart.options.scales.y.ticks.color = coreui.Utils.getStyle('--cui-body-color')
-
-  cardChart1.update()
-  cardChart2.update()
-  mainChart.update()
-})
+  cardChart1.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-primary');
+  cardChart2.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-info');
+  mainChart.options.scales.x.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent');
+  mainChart.options.scales.x.ticks.color = coreui.Utils.getStyle('--cui-body-color');
+  mainChart.options.scales.y.border.color = coreui.Utils.getStyle('--cui-border-color-translucent');
+  mainChart.options.scales.y.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent');
+  mainChart.options.scales.y.ticks.color = coreui.Utils.getStyle('--cui-body-color');
+  cardChart1.update();
+  cardChart2.update();
+  mainChart.update();
+});
 
 const random = (min, max) =>
   Math.floor((Math.random() * (max - min + 1)) + min)
