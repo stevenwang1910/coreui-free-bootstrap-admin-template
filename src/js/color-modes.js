@@ -34,21 +34,46 @@
   setTheme(getPreferredTheme())
 
   const showActiveTheme = theme => {
-    const activeThemeIcon = document.querySelector('.theme-icon-active use')
-    const btnToActive = document.querySelector(`[data-coreui-theme-value="${theme}"]`)
-    const svgOfActiveBtn = btnToActive.querySelector('svg use').getAttribute('xlink:href')
+    try {
+      const activeThemeIcon = document.querySelector('.theme-icon-active use')
+      const btnToActive = document.querySelector(`[data-coreui-theme-value="${theme}"]`)
+      
+      if (!activeThemeIcon) {
+        console.warn('Active theme icon not found')
+        return
+      }
+      
+      if (!btnToActive) {
+        console.warn(`Theme button for ${theme} not found`)
+        return
+      }
+      
+      const svgOfActiveBtn = btnToActive.querySelector('svg use')
+      if (!svgOfActiveBtn) {
+        console.warn(`SVG element not found in theme button for ${theme}`)
+        return
+      }
+      
+      const svgHref = svgOfActiveBtn.getAttribute('xlink:href')
+      if (!svgHref) {
+        console.warn(`SVG href not found in theme button for ${theme}`)
+        return
+      }
 
-    for (const element of document.querySelectorAll('[data-coreui-theme-value]')) {
-      element.classList.remove('active')
+      for (const element of document.querySelectorAll('[data-coreui-theme-value]')) {
+        element.classList.remove('active')
+      }
+
+      btnToActive.classList.add('active')
+      activeThemeIcon.setAttribute('xlink:href', svgHref)
+    } catch (error) {
+      console.error('Error in showActiveTheme:', error)
     }
-
-    btnToActive.classList.add('active')
-    activeThemeIcon.setAttribute('xlink:href', svgOfActiveBtn)
   }
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     const storedTheme = getStoredTheme()
-    if (storedTheme !== 'light' || storedTheme !== 'dark') {
+    if (storedTheme !== 'light' && storedTheme !== 'dark') {
       setTheme(getPreferredTheme())
     }
   })
