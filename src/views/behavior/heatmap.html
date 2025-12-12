@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<!--
+* CoreUI - Free Bootstrap Admin Template
+* @version v5.3.0
+* @link https://coreui.io/product/free-bootstrap-admin-template/
+* Copyright (c) 2025 creativeLabs Łukasz Holeczek
+* Licensed under MIT (https://github.com/coreui/coreui-free-bootstrap-admin-template/blob/main/LICENSE)
+-->
+
+<html lang="en">
+  <head>
+    <base href="./../">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="CoreUI - Open Source Bootstrap Admin Template">
+    <meta name="author" content="Łukasz Holeczek">
+    <meta name="keyword" content="Bootstrap,Admin,Template,Open,Source,jQuery,CSS,HTML,RWD,Dashboard">
+    <title>CoreUI Free Bootstrap Admin Template</title>
+    <link rel="apple-touch-icon" sizes="57x57" href="assets/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="assets/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="assets/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="assets/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="assets/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Vendors styles-->
+    <link rel="stylesheet" href="node_modules/simplebar/dist/simplebar.css">
+    <link rel="stylesheet" href="css/vendors/simplebar.css">
+    <!-- Main styles for this application-->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- We use those styles to show code examples, you should remove them in your application.-->
+    <link href="css/examples.css" rel="stylesheet">
+    <script src="js/config.js"></script>
+    <script src="js/color-modes.js"></script>
+    <link href="node_modules/@coreui/chartjs/dist/css/coreui-chartjs.css" rel="stylesheet">
+    <style>
+      #heatmapContainer {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        border: 1px solid #ddd;
+        overflow: hidden;
+      }
+      #heatmapCanvas {
+        width: 100%;
+        height: 100%;
+      }
+      .heatmap-legend {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+      }
+      .legend-color {
+        width: 20px;
+        height: 20px;
+        margin-right: 5px;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar sidebar-dark sidebar-fixed border-end" id="sidebar">
+      <div class="sidebar-header border-bottom">
+        <div class="sidebar-brand">
+          <svg class="sidebar-brand-full" width="88" height="32" alt="CoreUI Logo">
+            <use xlink:href="assets/brand/coreui.svg#full"></use>
+          </svg>
+          <svg class="sidebar-brand-narrow" width="32" height="32" alt="CoreUI Logo">
+            <use xlink:href="assets/brand/coreui.svg#signet"></use>
+          </svg>
+        </div>
+        <button class="btn-close d-lg-none" type="button" data-coreui-theme="dark" aria-label="Close" onclick="coreui.Sidebar.getInstance(document.querySelector(&quot;#sidebar&quot;)).toggle()"></button>
+      </div>
+      <ul class="sidebar-nav" data-coreui="navigation" data-simplebar>
+        <li class="nav-item"><a class="nav-link" href="index.html">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-speedometer"></use>
+            </svg> Dashboard<span class="badge badge-sm bg-info ms-auto">NEW</span></a></li>
+        <li class="nav-title">Theme</li>
+        <li class="nav-item"><a class="nav-link" href="colors.html">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-drop"></use>
+            </svg> Colors</a></li>
+        <li class="nav-item"><a class="nav-link" href="typography.html">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-pencil"></use>
+            </svg> Typography</a></li>
+        <li class="nav-title">Components</li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-puzzle"></use>
+            </svg> Base</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="base/accordion.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Accordion</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/breadcrumb.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Breadcrumb</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/components/calendar/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Calendar
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="base/cards.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Cards</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/carousel.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Carousel</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/collapse.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Collapse</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/list-group.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> List group</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/navs-tabs.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Navs &amp; Tabs</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/pagination.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Pagination</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/placeholders.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Placeholders</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/popovers.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Popovers</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/progress.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Progress</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/spinners.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Spinners</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/tables.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Tables</a></li>
+            <li class="nav-item"><a class="nav-link" href="base/tooltips.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Tooltips</a></li>
+          </ul>
+        </li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-cursor"></use>
+            </svg> Buttons</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="buttons/buttons.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Buttons</a></li>
+            <li class="nav-item"><a class="nav-link" href="buttons/button-group.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Buttons Group</a></li>
+            <li class="nav-item"><a class="nav-link" href="buttons/dropdowns.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Dropdowns</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/components/loading-buttons/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Loading Buttons
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="charts.html">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-chart-pie"></use>
+            </svg> Charts</a></li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-notes"></use>
+            </svg> Forms</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/forms/autocomplete/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Autocomplete
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/checks-radios.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Checks and radios</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/forms/date-picker/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Date Picker
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/forms/date-range-picker/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Date Range Picker<span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/floating-labels.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Floating labels</a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/form-control.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Form Control</a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/input-group.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Input group</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/forms/multi-select/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Multi Select
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/range.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Range</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/forms/range-slider/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Range Slider
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/forms/rating/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Rating
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/select.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Select</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://coreui.io/bootstrap/docs/forms/time-picker/" target="_blank"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Time Picker
+                <svg class="icon icon-sm ms-2">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-external-link"></use>
+                </svg><span class="badge badge-sm bg-danger ms-auto">PRO</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/layout.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Layout</a></li>
+            <li class="nav-item"><a class="nav-link" href="forms/validation.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Validation</a></li>
+          </ul>
+        </li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-star"></use>
+            </svg> Icons</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="icons/coreui-icons-free.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> CoreUI Icons<span class="badge badge-sm bg-success ms-auto">Free</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="icons/coreui-icons-brand.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> CoreUI Icons - Brand</a></li>
+            <li class="nav-item"><a class="nav-link" href="icons/coreui-icons-flag.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> CoreUI Icons - Flag</a></li>
+          </ul>
+        </li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-bell"></use>
+            </svg> Notifications</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="notifications/alerts.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Alerts</a></li>
+            <li class="nav-item"><a class="nav-link" href="notifications/badge.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Badge</a></li>
+            <li class="nav-item"><a class="nav-link" href="notifications/modals.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Modals</a></li>
+            <li class="nav-item"><a class="nav-link" href="notifications/toasts.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> Toasts</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="widgets.html">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-calculator"></use>
+            </svg> Widgets<span class="badge badge-sm bg-info ms-auto">NEW</span></a></li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-chart-line"></use>
+            </svg> 用户行为分析与热图</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="behavior/page-views.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> 页面访问明细表</a></li>
+            <li class="nav-item"><a class="nav-link active" href="behavior/heatmap.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> 热力图展示点击热点</a></li>
+            <li class="nav-item"><a class="nav-link" href="behavior/trends.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> 分时折线/柱状图统计趋势</a></li>
+          </ul>
+        </li>
+        <li class="nav-divider"></li>
+        <li class="nav-title">Extras</li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-star"></use>
+            </svg> Pages</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="login.html" target="_top">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-account-logout"></use>
+                </svg> Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="register.html" target="_top">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-account-logout"></use>
+                </svg> Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="404.html" target="_top">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-account-logout"></use>
+                </svg> 404</a></li>
+            <li class="nav-item"><a class="nav-link" href="500.html" target="_top">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-account-logout"></use>
+                </svg> 500</a></li>
+            <li class="nav-item"><a class="nav-link" href="blank.html" target="_top">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-account-logout"></use>
+                </svg> Blank</a></li>
+          </ul>
+        </li>
+        <li class="nav-divider"></li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-settings"></use>
+            </svg> Settings</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="#">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-user"></use>
+                </svg> Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-lock-locked"></use>
+                </svg> Change Password</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">
+                <svg class="nav-icon">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-settings"></use>
+                </svg> Settings</a></li>
+          </ul>
+        </li>
+      </ul>
+      <button class="btn btn-link d-lg-none w-100" type="button" data-coreui-toggle="offcanvas" data-coreui-target="#sidebarMenu" aria-controls="sidebarMenu">
+        <svg class="icon">
+          <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-menu"></use>
+        </svg> Menu
+      </button>
+    </div>
+    <div class="wrapper d-flex flex-column min-vh-100 bg-light">
+      <header class="header header-sticky mb-4">
+        <div class="container-fluid">
+          <button class="header-toggler px-md-0 me-md-3" type="button" onclick="coreui.Sidebar.getInstance(document.querySelector(&quot;#sidebar&quot;)).toggle()">
+            <svg class="icon icon-lg">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-menu"></use>
+            </svg>
+          </button>
+          <a class="header-brand d-md-none" href="#">
+            <svg width="18" height="18" alt="CoreUI Logo">
+              <use xlink:href="assets/brand/coreui.svg#signet"></use>
+            </svg>
+          </a>
+          <ul class="header-nav d-none d-md-flex">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Users</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Settings</a>
+            </li>
+          </ul>
+          <ul class="header-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link py-0" data-coreui-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                <div class="avatar avatar-md">
+                  <img class="avatar-img" src="assets/img/avatars/8.jpg" alt="user@email.com">
+                </div>
+              </a>
+              <div class="dropdown-menu dropdown-menu-end pt-0">
+                <div class="dropdown-header bg-light py-2">
+                  <div class="fw-semibold">Account</div>
+                </div>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-bell"></use>
+                  </svg> Notifications<span class="badge bg-danger ms-auto">42</span></a>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-envelope-open"></use>
+                  </svg> Messages<span class="badge bg-danger ms-auto">42</span></a>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-task"></use>
+                  </svg> Tasks<span class="badge bg-danger ms-auto">42</span></a>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-comment-square"></use>
+                  </svg> Comments<span class="badge bg-danger ms-auto">42</span></a>
+                <div class="dropdown-header bg-light py-2">
+                  <div class="fw-semibold">Settings</div>
+                </div>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-user"></use>
+                  </svg> Profile</a>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-settings"></use>
+                  </svg> Settings</a>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-credit-card"></use>
+                  </svg> Payments<span class="badge bg-danger ms-auto">42</span></a>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-file"></use>
+                  </svg> Projects<span class="badge bg-danger ms-auto">42</span></a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#">
+                  <svg class="icon me-2">
+                    <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-lock-locked"></use>
+                  </svg> Lock Account</a></li>
+          </ul>
+          <ul class="header-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <svg class="icon icon-lg">
+                  <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-bell"></use>
+                </svg><span class="badge bg-danger">42</span></a>
+            </li>
+          </ul>
+        </div>
+      </header>
+      <div class="body flex-grow-1 px-3">
+        <div class="container-lg">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>热力图展示点击热点</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row mb-4">
+                    <div class="col-md-3">
+                      <label for="pageSelect" class="form-label">选择页面</label>
+                      <select class="form-select" id="pageSelect">
+                        <option value="dashboard">Dashboard</option>
+                        <option value="charts">Charts</option>
+                        <option value="tables">Tables</option>
+                        <option value="behavior">用户行为分析</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="startDate" class="form-label">开始日期</label>
+                      <input type="date" class="form-control" id="startDate" value="2025-12-01">
+                    </div>
+                    <div class="col-md-3">
+                      <label for="endDate" class="form-label">结束日期</label>
+                      <input type="date" class="form-control" id="endDate" value="2025-12-31">
+                    </div>
+                    <div class="col-md-3">
+                      <label for="refreshBtn" class="form-label">&nbsp;</label>
+                      <button type="button" class="btn btn-primary w-100" onclick="refreshHeatmap()">
+                        <svg class="icon me-2">
+                          <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-refresh"></use>
+                        </svg> 刷新
+                      </button>
+                    </div>
+                  </div>
+                  <div id="heatmapContainer">
+                    <canvas id="heatmapCanvas"></canvas>
+                    <div class="heatmap-legend">
+                      <div class="legend-item">
+                        <div class="legend-color" style="background-color: #f7fbff;"></div>
+                        <span>低</span>
+                      </div>
+                      <div class="legend-item">
+                        <div class="legend-color" style="background-color: #2171b5;"></div>
+                        <span>中</span>
+                      </div>
+                      <div class="legend-item">
+                        <div class="legend-color" style="background-color: #08306b;"></div>
+                        <span>高</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row mt-4">
+                    <div class="col-md-12">
+                      <div class="card">
+                        <div class="card-header">
+                          <h6>操作说明</h6>
+                        </div>
+                        <div class="card-body">
+                          <ul>
+                            <li>使用鼠标滚轮可以缩放热力图</li>
+                            <li>按住鼠标左键拖动可以平移热力图</li>
+                            <li>按住Ctrl键并拖动鼠标可以刷选区域，查看区域内的热点统计</li>
+                            <li>选择不同页面和时间段可以查看不同的数据</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row text-muted">
+            <div class="col-6 text-start">
+              <p class="mb-0">
+                <a href="https://coreui.io" class="text-muted">
+                  <strong>CoreUI</strong>
+                </a>
+                <span class="text-muted"> &copy; 2025 creativeLabs.</span>
+              </p>
+            </div>
+            <div class="col-6 text-end">
+              <ul class="list-inline">
+                <li class="list-inline-item">
+                  <a href="https://coreui.io/docs/" class="text-muted">Documentation</a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://github.com/coreui/coreui-free-bootstrap-admin-template" class="text-muted">GitHub</a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="https://coreui.io/contact/" class="text-muted">Support</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- CoreUI and necessary plugins-->
+    <script src="node_modules/@popperjs/core/dist/umd/popper.min.js"></script>
+    <!-- <script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script> -->
+    <script src="node_modules/simplebar/dist/simplebar.min.js"></script>
+    <script src="node_modules/@coreui/coreui/dist/js/coreui.min.js"></script>
+    <!-- <script src="node_modules/@coreui/utils/dist/coreui-utils.min.js"></script> -->
+    <!-- Plugins and scripts required by this view-->
+    <script src="node_modules/chart.js/dist/chart.umd.js"></script>
+    <script src="node_modules/@coreui/chartjs/dist/js/coreui-chartjs.js"></script>
+    <script src="node_modules/@coreui/utils/dist/umd/index.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      // 生成更丰富的测试数据
+      const heatmapData = generateTestData();
+
+      // 生成测试数据的函数
+      function generateTestData() {
+        let data = [];
+        // 生成不同密度的点击热点
+        // 高热点区域（中心区域）
+        for (let i = 0; i < 50; i++) {
+          data.push({
+            x: 300 + Math.random() * 200,
+            y: 300 + Math.random() * 200,
+            value: 30 + Math.random() * 20
+          });
+        }
+        // 中热点区域（周边区域）
+        for (let i = 0; i < 30; i++) {
+          data.push({
+            x: 100 + Math.random() * 200,
+            y: 100 + Math.random() * 200,
+            value: 15 + Math.random() * 15
+          });
+        }
+        // 低热点区域（边缘区域）
+        for (let i = 0; i < 20; i++) {
+          data.push({
+            x: 500 + Math.random() * 200,
+            y: 500 + Math.random() * 200,
+            value: 5 + Math.random() * 10
+          });
+        }
+        return data;
+      }
+
+      // 画布设置
+      let canvas = document.getElementById('heatmapCanvas');
+      let ctx = canvas.getContext('2d');
+      let zoom = 1;
+      let offsetX = 0;
+      let offsetY = 0;
+      let isDragging = false;
+      let isSelecting = false;
+      let startX, startY;
+      let selectionRect = null;
+
+      // 初始化热力图
+      function initHeatmap() {
+        canvas.width = heatmapContainer.clientWidth;
+        canvas.height = heatmapContainer.clientHeight;
+        drawHeatmap();
+      }
+
+      // 绘制热力图
+      function drawHeatmap() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // 绘制背景网格
+        ctx.strokeStyle = '#eee';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < canvas.width; i += 50) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, canvas.height);
+          ctx.stroke();
+        }
+        for (let i = 0; i < canvas.height; i += 50) {
+          ctx.beginPath();
+          ctx.moveTo(0, i);
+          ctx.lineTo(canvas.width, i);
+          ctx.stroke();
+        }
+
+        // 绘制热力点
+        heatmapData.forEach(point => {
+          let x = (point.x * zoom) + offsetX;
+          let y = (point.y * zoom) + offsetY;
+          let radius = point.value * 2;
+
+          // 创建渐变
+          let gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+          gradient.addColorStop(0, 'rgba(8, 48, 107, 0.7)');
+          gradient.addColorStop(0.5, 'rgba(33, 113, 181, 0.5)');
+          gradient.addColorStop(1, 'rgba(247, 251, 255, 0)');
+
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 绘制刷选框
+        if (selectionRect) {
+          ctx.strokeStyle = '#ff0000';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(selectionRect.x, selectionRect.y, selectionRect.width, selectionRect.height);
+          ctx.fillStyle = 'rgba(255, 0, 0, 0.1)';
+          ctx.fillRect(selectionRect.x, selectionRect.y, selectionRect.width, selectionRect.height);
+        }
+      }
+
+      // 刷新热力图
+      function refreshHeatmap() {
+        // 这里可以添加实际的数据获取逻辑
+        drawHeatmap();
+      }
+
+      // 缩放事件
+      canvas.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        let scaleFactor = e.deltaY > 0 ? 0.9 : 1.1;
+        zoom *= scaleFactor;
+        drawHeatmap();
+      });
+
+      // 刷选事件
+      canvas.addEventListener('mousedown', function(e) {
+        // 按住Ctrl键进行刷选
+        if (e.ctrlKey) {
+          isSelecting = true;
+          startX = e.clientX;
+          startY = e.clientY;
+        } else {
+          isDragging = true;
+          startX = e.clientX - offsetX;
+          startY = e.clientY - offsetY;
+        }
+      });
+
+      canvas.addEventListener('mousemove', function(e) {
+        if (isDragging) {
+          offsetX = e.clientX - startX;
+          offsetY = e.clientY - startY;
+          drawHeatmap();
+        } else if (isSelecting) {
+          let endX = e.clientX;
+          let endY = e.clientY;
+          selectionRect = {
+            x: Math.min(startX, endX),
+            y: Math.min(startY, endY),
+            width: Math.abs(endX - startX),
+            height: Math.abs(endY - startY)
+          };
+          drawHeatmap();
+        }
+      });
+
+      canvas.addEventListener('mouseup', function() {
+        if (isSelecting) {
+          isSelecting = false;
+          // 处理刷选结果
+          handleSelection(selectionRect);
+        }
+        isDragging = false;
+      });
+
+      canvas.addEventListener('mouseleave', function() {
+        if (isSelecting) {
+          isSelecting = false;
+          selectionRect = null;
+          drawHeatmap();
+        }
+        isDragging = false;
+      });
+
+      // 窗口大小变化时重新绘制
+      window.addEventListener('resize', function() {
+        initHeatmap();
+      });
+
+      // 处理刷选结果
+      function handleSelection(rect) {
+        if (!rect || rect.width === 0 || rect.height === 0) return;
+
+        // 将刷选框坐标转换为热力图数据坐标
+        let rectX = (rect.x - offsetX) / zoom;
+        let rectY = (rect.y - offsetY) / zoom;
+        let rectWidth = rect.width / zoom;
+        let rectHeight = rect.height / zoom;
+
+        // 统计刷选区域内的热点
+        let selectedPoints = heatmapData.filter(point => {
+          return point.x >= rectX && point.x <= rectX + rectWidth &&
+                 point.y >= rectY && point.y <= rectY + rectHeight;
+        });
+
+        // 计算统计数据
+        let totalValue = selectedPoints.reduce((sum, point) => sum + point.value, 0);
+        let averageValue = selectedPoints.length > 0 ? totalValue / selectedPoints.length : 0;
+
+        // 显示刷选结果
+        alert(`刷选区域内的热点统计：
+热点数量：${selectedPoints.length}
+总价值：${totalValue.toFixed(2)}
+平均价值：${averageValue.toFixed(2)}`);
+
+        // 清除刷选框
+        selectionRect = null;
+        drawHeatmap();
+      }
+
+      // 页面加载完成后初始化热力图
+      document.addEventListener('DOMContentLoaded', function() {
+        initHeatmap();
+      });
+    </script>
+  </body>
+</html>
