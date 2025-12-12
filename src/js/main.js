@@ -7,30 +7,18 @@
  * --------------------------------------------------------------------------
  */
 
-// Disable the on-canvas tooltip
-Chart.defaults.pointHitDetectionRadius = 1
-Chart.defaults.plugins.tooltip.enabled = false
-Chart.defaults.plugins.tooltip.mode = 'index'
-Chart.defaults.plugins.tooltip.position = 'nearest'
-Chart.defaults.plugins.tooltip.external = coreui.ChartJS.customTooltips
-Chart.defaults.defaultFontColor = coreui.Utils.getStyle('--cui-body-color')
+// Wait for DOM to be fully loaded before executing
+document.addEventListener('DOMContentLoaded', function() {
+  // Disable the on-canvas tooltip
+  Chart.defaults.pointHitDetectionRadius = 1
+  Chart.defaults.plugins.tooltip.enabled = false
+  Chart.defaults.plugins.tooltip.mode = 'index'
+  Chart.defaults.plugins.tooltip.position = 'nearest'
+  Chart.defaults.plugins.tooltip.external = coreui.ChartJS.customTooltips
+  const random = (min, max) =>
+    Math.floor((Math.random() * (max - min + 1)) + min)
 
-document.documentElement.addEventListener('ColorSchemeChange', () => {
-  cardChart1.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-primary')
-  cardChart2.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-info')
-  mainChart.options.scales.x.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent')
-  mainChart.options.scales.x.ticks.color = coreui.Utils.getStyle('--cui-body-color')
-  mainChart.options.scales.y.border.color = coreui.Utils.getStyle('--cui-border-color-translucent')
-  mainChart.options.scales.y.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent')
-  mainChart.options.scales.y.ticks.color = coreui.Utils.getStyle('--cui-body-color')
-
-  cardChart1.update()
-  cardChart2.update()
-  mainChart.update()
-})
-
-const random = (min, max) =>
-  Math.floor((Math.random() * (max - min + 1)) + min)
+  Chart.defaults.defaultFontColor = coreui.Utils.getStyle('--cui-body-color')
 
 const cardChart1 = new Chart(document.getElementById('card-chart1'), {
   type: 'line',
@@ -90,9 +78,12 @@ const cardChart1 = new Chart(document.getElementById('card-chart1'), {
       }
     }
   }
-})
+});
 
-const cardChart2 = new Chart(document.getElementById('card-chart2'), {
+
+
+
+  const cardChart2 = new Chart(document.getElementById('card-chart2'), {
   type: 'line',
   data: {
     labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
@@ -149,7 +140,7 @@ const cardChart2 = new Chart(document.getElementById('card-chart2'), {
       }
     }
   }
-})
+});
 
 // eslint-disable-next-line no-unused-vars
 const cardChart3 = new Chart(document.getElementById('card-chart3'), {
@@ -193,7 +184,7 @@ const cardChart3 = new Chart(document.getElementById('card-chart3'), {
       }
     }
   }
-})
+});
 
 // eslint-disable-next-line no-unused-vars
 const cardChart4 = new Chart(document.getElementById('card-chart4'), {
@@ -222,7 +213,6 @@ const cardChart4 = new Chart(document.getElementById('card-chart4'), {
         grid: {
           display: false,
           drawTicks: false
-
         },
         ticks: {
           display: false
@@ -242,10 +232,8 @@ const cardChart4 = new Chart(document.getElementById('card-chart4'), {
         }
       }
     }
-  }
-})
-
-const mainChart = new Chart(document.getElementById('main-chart'), {
+  });
+  const mainChart = new Chart(document.getElementById('main-chart'), {
   type: 'line',
   data: {
     labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
@@ -340,5 +328,19 @@ const mainChart = new Chart(document.getElementById('main-chart'), {
         hoverBorderWidth: 3
       }
     }
-  }
-})
+  });
+
+  document.documentElement.addEventListener('ColorSchemeChange', () => {
+    cardChart1.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-primary');
+    cardChart2.data.datasets[0].pointBackgroundColor = coreui.Utils.getStyle('--cui-info');
+    mainChart.options.scales.x.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent');
+    mainChart.options.scales.x.ticks.color = coreui.Utils.getStyle('--cui-body-color');
+    mainChart.options.scales.y.border.color = coreui.Utils.getStyle('--cui-border-color-translucent');
+    mainChart.options.scales.y.grid.color = coreui.Utils.getStyle('--cui-border-color-translucent');
+    mainChart.options.scales.y.ticks.color = coreui.Utils.getStyle('--cui-body-color');
+
+    cardChart1.update();
+    cardChart2.update();
+    mainChart.update();
+  });
+});

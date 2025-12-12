@@ -35,8 +35,13 @@
 
   const showActiveTheme = theme => {
     const activeThemeIcon = document.querySelector('.theme-icon-active use')
+    if (!activeThemeIcon) return;
+    
     const btnToActive = document.querySelector(`[data-coreui-theme-value="${theme}"]`)
-    const svgOfActiveBtn = btnToActive.querySelector('svg use').getAttribute('xlink:href')
+    if (!btnToActive) return;
+    
+    const svgOfActiveBtn = btnToActive.querySelector('svg use')?.getAttribute('xlink:href');
+    if (!svgOfActiveBtn) return;
 
     for (const element of document.querySelectorAll('[data-coreui-theme-value]')) {
       element.classList.remove('active')
