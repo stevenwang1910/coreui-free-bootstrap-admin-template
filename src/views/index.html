@@ -181,6 +181,16 @@
             <svg class="nav-icon">
               <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-calculator"></use>
             </svg> Widgets<span class="badge badge-sm bg-info ms-auto">NEW</span></a></li>
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-chart"></use>
+            </svg> 用户行为分析与热图</a>
+          <ul class="nav-group-items compact">
+            <li class="nav-item"><a class="nav-link" href="behavior/page-views.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> 页面访问明细表</a></li>
+            <li class="nav-item"><a class="nav-link" href="behavior/heatmap.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> 热力图展示点击热点</a></li>
+            <li class="nav-item"><a class="nav-link" href="behavior/trends.html"><span class="nav-icon"><span class="nav-icon-bullet"></span></span> 分时折线/柱状图统计趋势</a></li>
+          </ul>
+        </li>
         <li class="nav-divider"></li>
         <li class="nav-title">Extras</li>
         <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
@@ -215,7 +225,7 @@
               <use xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-layers"></use>
             </svg> Try CoreUI PRO</a></li>
       </ul>
-      <div class="sidebar-footer border-top d-none d-md-flex">     
+      <div class="sidebar-footer border-top d-none d-md-flex">
         <button class="sidebar-toggler" type="button" data-coreui-toggle="unfoldable"></button>
       </div>
     </div>
@@ -1090,20 +1100,20 @@
     <script src="node_modules/simplebar/dist/simplebar.min.js"></script>
     <script>
       const header = document.querySelector('header.header');
-      
+
       document.addEventListener('scroll', () => {
         if (header) {
           header.classList.toggle('shadow-sm', document.documentElement.scrollTop > 0);
         }
       });
-      
+
     </script>
     <!-- Plugins and scripts required by this view-->
     <script src="node_modules/chart.js/dist/chart.umd.js"></script>
     <script src="node_modules/@coreui/chartjs/dist/js/coreui-chartjs.js"></script>
     <script src="node_modules/@coreui/utils/dist/umd/index.js"></script>
     <script src="js/main.js"></script>
-    <script> 
+    <script>
     </script>
   </body>
 </html>
