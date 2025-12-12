@@ -4,14 +4,14 @@ mixin example(url, classNames)
       li.nav-item
         a.nav-link.active(data-coreui-toggle="tab" href="#preview-"+count role="tab")
           svg.icon.me-2
-            use(xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-media-play")
+            use(xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@3.0.1/sprites/free.svg#cil-media-play")
             |
           | Preview
       if url
         li.nav-item
           a.nav-link(href=url target="_blank")
             svg.icon.me-2
-              use(xlink:href="node_modules/@coreui/icons/sprites/free.svg#cil-code")
+              use(xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@3.0.1/sprites/free.svg#cil-code")
               |
             | Code
     .tab-content.rounded-bottom(class=classNames)
