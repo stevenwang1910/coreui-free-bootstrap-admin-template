@@ -1,0 +1,92 @@
+extends ../_layout/default.pug
+
+block view
+  +breadcrumb([{name: 'Home', url: 'index.html'}, {name: 'Rule Engine Manager'}])
+  
+  .row.g-3
+    .col-lg-12
+      .card
+        .card-header
+          h5 Rule Engine Manager
+          p.card-text Manage your business rules with our intuitive visual editor
+        .card-body
+          //- Rule Engine UI Components
+          .row.g-3
+            .col-lg-4
+              .card
+                .card-header
+                  h6 Rule Groups
+                .card-body
+                  .mb-3
+                    input.form-control(type='text' placeholder='New Rule Group Name')
+                  .mb-3
+                    button.btn.btn-primary Add Rule Group
+                  .list-group
+                    a.list-group-item.list-group-item-action.active(href='#', onclick='event.preventDefault(); selectRuleGroup("customer-rules")') Customer Rules
+                    a.list-group-item.list-group-item-action(href='#', onclick='event.preventDefault(); selectRuleGroup("product-rules")') Product Rules
+                    a.list-group-item.list-group-item-action(href='#', onclick='event.preventDefault(); selectRuleGroup("order-rules")') Order Rules
+            
+            .col-lg-8
+              .card
+                .card-header
+                  h6 Rule Editor
+                .card-body
+                  .mb-3
+                    input.form-control(type='text' placeholder='Rule Name')
+                  .mb-3
+                    input.form-control(type='text' placeholder='Rule Description')
+                  .mb-3
+                    select.form-control
+                      option(value='') Select Field
+                      option(value='customer.age') Customer Age
+                      option(value='customer.income') Customer Income
+                      option(value='product.price') Product Price
+                      option(value='order.total') Order Total
+                  .mb-3
+                    select.form-control
+                      option(value='') Select Operator
+                      option(value='=') Equals
+                      option(value='!=') Not Equals
+                      option(value='>') Greater Than
+                      option(value='<') Less Than
+                      option(value='>=') Greater Than or Equal
+                      option(value='<=') Less Than or Equal
+                      option(value='contains') Contains
+                  .mb-3
+                    input.form-control(type='text' placeholder='Value')
+                  .mb-3
+                    button.btn.btn-primary Add Condition
+                  .mb-3
+                    button.btn.btn-success Save Rule
+                  
+                  //- Rule Conditions List
+                  .list-group
+                    .list-group-item
+                      span Customer Age > 18
+                      button.btn.btn-danger.btn-sm.ms-2 Remove
+                    .list-group-item
+                      span Order Total >= 1000
+                      button.btn.btn-danger.btn-sm.ms-2 Remove
+              
+              //- Rule Test Section
+              .card.mt-3
+                .card-header
+                  h6 Test Rule
+                .card-body
+                  .mb-3
+                    textarea.form-control(rows='5' placeholder='Test Data JSON')
+                  .mb-3
+                    button.btn.btn-primary Run Test
+                  .mb-3
+                    .card
+                      .card-header
+                        h6 Test Results
+                      .card-body
+                        pre.bg-light.p-2
+                          | Result: Rule matched
+                          br
+                          | Output: { "discount": 10, "message": "Eligible for discount" }
+
+  
+block styles
+  link(rel='stylesheet', href='css/style.css')
