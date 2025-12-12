@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rule Engine Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-case {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 3px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rule Engine Test</h1>
+    <p>This is a simplified test page to verify the rule engine functionality.</p>
+    
+    <div class="test-case">
+        <h2>Test Case 1: Age > 18</h2>
+        <button onclick="testAgeRule()">Run Test</button>
+        <div class="result" id="result1"></div>
+    </div>
+
+    <div class="test-case">
+        <h2>Test Case 2: Email Contains @example.com</h2>
+        <button onclick="testEmailRule()">Run Test</button>
+        <div class="result" id="result2"></div>
+    </div>
+
+    <script src="src/js/rule-engine.js"></script>
+    <script>
+        // Test rule engine functionality
+        function testAgeRule() {
+            // Create rule engine instance
+            const ruleEngine = new RuleEngine();
+            
+            // Add condition
+            ruleEngine.conditions.push({ field: 'customer.age', operator: '>', value: '18' });
+            
+            // Test data
+            const testData = { customer: { age: 20 } };
+            
+            // Evaluate
+            const result = ruleEngine.evaluateConditions(testData);
+            
+            // Display result
+            document.getElementById('result1').innerHTML = `
+                <strong>Result:</strong> ${result.matched ? 'Rule matched' : 'Rule not matched'}<br>
+                <strong>Output:</strong> ${JSON.stringify(result.output, null, 2)}
+            `;
+        }
+
+        function testEmailRule() {
+            const ruleEngine = new RuleEngine();
+            ruleEngine.conditions.push({ field: 'customer.email', operator: 'contains', value: '@example.com' });
+            
+            const testData = { customer: { email: 'user@example.com' } };
+            const result = ruleEngine.evaluateConditions(testData);
+            
+            document.getElementById('result2').innerHTML = `
+                <strong>Result:</strong> ${result.matched ? 'Rule matched' : 'Rule not matched'}<br>
+                <strong>Output:</strong> ${JSON.stringify(result.output, null, 2)}
+            `;
+        }
+    </script>
+</body>
+</html>
