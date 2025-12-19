@@ -166,4 +166,27 @@ block view
               option(value='Seattle').
               option(value='Los Angeles').
               option(value='Chicago').
+    .col-12
+      .card.mb-4
+        .card-header
+          strong Autocomplete
+          span.small.ms-1 Custom Component
+        .card-body
+          p.text-body-secondary.small
+            | A custom autocomplete component with real-time search, highlighting, keyboard navigation, and custom styling.
+          +example('')
+            //- Basic Autocomplete
+            .mb-3
+              label.form-label(for='autocomplete-basic') Basic Autocomplete
+              input.form-control#autocomplete-basic(type='text' placeholder='Type to search...' data-autocomplete)
+            
+            //- Disabled Autocomplete
+            .mb-3
+              label.form-label(for='autocomplete-disabled') Disabled Autocomplete
+              input.form-control#autocomplete-disabled(type='text' placeholder='Disabled' data-autocomplete disabled)
+            
+            //- Autocomplete with Error
+            .mb-3
+              label.form-label(for='autocomplete-error') Autocomplete with Error
+              input.form-control.is-invalid#autocomplete-error(type='text' placeholder='Type to search...' data-autocomplete)
 
